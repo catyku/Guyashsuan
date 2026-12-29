@@ -129,10 +129,10 @@ public class SecurityConfig {
                 .contentSecurityPolicy(csp -> csp.policyDirectives(
                     "default-src 'self'; " +
                     "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.googletagmanager.com https://www.google-analytics.com; " +
-                    "style-src 'self' 'unsafe-inline'; " +
+                    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
                     "img-src 'self' data: blob: https://www.google-analytics.com; " +
                     "connect-src 'self' https://static.cloudflareinsights.com https://cloudflareinsights.com https://www.google-analytics.com https://region1.google-analytics.com; " +
-                    "font-src 'self' data:; " +
+                    "font-src 'self' data: https://fonts.gstatic.com; " +
                     "object-src 'none'; " +
                     "frame-ancestors 'none'"
                 ))

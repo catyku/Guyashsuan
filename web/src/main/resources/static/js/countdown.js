@@ -25,8 +25,15 @@
 			var currentDate = Math.floor($.now() / 1000);
 			
 			if(eventDate <= currentDate) {
-				callback.call(this);
+				if (typeof callback === 'function') {
+					callback.call(thisEl);
+				}
+				thisEl.find(".days").text("00");
+				thisEl.find(".hours").text("00");
+				thisEl.find(".minutes").text("00");
+				thisEl.find(".seconds").text("00");
 				clearInterval(interval);
+				return;
 			}
 			
 			var seconds = eventDate - currentDate;
